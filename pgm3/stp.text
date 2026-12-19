@@ -1,0 +1,4 @@
+cd lab
+npx create-react-app pgm3
+cd pgm3
+npm start

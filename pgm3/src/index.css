@@ -1,0 +1,61 @@
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background-color: white;
+}
+
+.resume-container {
+    width: 350px;
+    padding: 10px;
+    border: 1px solid #777;
+}
+
+h1 {
+    font-size: 25px;
+    color: black;
+    margin-bottom: 20px;
+}
+
+.personal-info {
+    padding: 10px;
+    border: 1px solid blue;
+    width: fit-content;
+    margin-bottom: 15px;
+}
+
+.personal-info div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid blue;
+    padding: 5px;
+    margin-bottom: 8px;
+}
+
+.personal-info p {
+    border: 1px solid #777;
+    padding: 5px;
+    margin: 3px;
+}
+
+table {
+    border-collapse: collapse;
+    background-color: purple;
+    width: 100%;
+}
+
+th, td {
+    border: 2px solid #777;
+    padding: 5px;
+    text-align: center;
+    color: yellow;
+}
+
+th {
+    background-color: blueviolet;
+}
+
+td {
+    background-color: #7b2cbf;
+}

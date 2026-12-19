@@ -1,0 +1,44 @@
+.container {
+    width: 80%;
+    margin: 40px auto;
+    font-family: Arial, sans-serif;
+}
+
+h2 {
+    color: #222;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #eeeeee;
+}
+
+button {
+    padding: 8px 15px;
+    margin: 5px;
+    cursor: pointer;
+}
+
+form {
+    width: 350px;
+    margin: 40px auto;
+}
+
+input {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin: 12px 0;
+    box-sizing: border-box;
+}

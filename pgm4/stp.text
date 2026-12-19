@@ -1,0 +1,4 @@
+cd lab
+npx create-react-app pgm4
+cd pgm4
+npm start

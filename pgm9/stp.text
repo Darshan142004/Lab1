@@ -1,0 +1,10 @@
+npx create-react-app pgm9
+cd pgm9
+npm install axios
+
+
+1 termial:
+npx json-server@0.17.4 --watch db.json --port 5000
+
+2 terminal:
+npm start

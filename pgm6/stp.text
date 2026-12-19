@@ -1,0 +1,9 @@
+npx create-react-app pgm6
+npm install express cors axios
+node myinventory.js
+
+
+Run React frontend:another terminal:
+
+cd lab/pgm6
+npm start
