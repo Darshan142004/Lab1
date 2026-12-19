@@ -1,0 +1,64 @@
+mongosh
+use catalogdb
+
+db.catalog.drop()
+
+db.catalog.insertMany([
+    {
+        item_id: "B101",
+        name: "Travel Backpack",
+        description: "Durable backpack for office and travel.",
+        tags: ["bag", "backpack", "travel"],
+        price: 145,
+        in_stock: true
+    },
+    {
+        item_id: "B102",
+        name: "Office Chair",
+        description: "Comfortable chair with lumbar support.",
+        tags: ["office", "chair", "comfort"],
+        price: 310,
+        in_stock: false
+    },
+    {
+        item_id: "B103",
+        name: "Cotton T-Shirt",
+        description: "Durable cotton shirt for daily use.",
+        tags: ["cotton", "shirt", "casual"],
+        price: 35,
+        in_stock: true
+    }
+])
+----
+db.catalog.find()
+---
+index--
+
+db.catalog.createIndex({
+    name: "text",
+    description: "text",
+    tags: "text"
+})
+---
+db.catalog.aggregate([
+    {
+        $match: {
+            $text: {
+                $search: "durable backpack"
+            }
+        }
+    },
+    {
+        $project: {
+            _id: 0,
+            name: 1,
+            price: 1,
+            score: {
+                $meta: "textScore"
+            }
+        }
+    }
+])
+----
+db.catalog.find().pretty()
+db.catalog.countDocuments()

@@ -1,0 +1,117 @@
+mongosh
+use company
+
+db.employees.deleteMany({})
+
+db.employees.insertMany([
+    {
+        employee_id: 201,
+        name: "Ananya Rao",
+        department: "Engineering",
+        salary: 105000,
+        hire_date: new Date("2022-02-14"),
+        performance_score: 4.7,
+        status: "Active"
+    },
+    {
+        employee_id: 202,
+        name: "Rahul Verma",
+        department: "HR",
+        salary: 72000,
+        hire_date: new Date("2024-04-10"),
+        performance_score: 3.9,
+        status: "Active"
+    },
+    {
+        employee_id: 203,
+        name: "Karthik Shetty",
+        department: "Engineering",
+        salary: 125000,
+        hire_date: new Date("2021-07-08"),
+        performance_score: 4.8,
+        status: "Active"
+    },
+    {
+        employee_id: 204,
+        name: "Neha Iyer",
+        department: "Sales",
+        salary: 98000,
+        hire_date: new Date("2023-09-18"),
+        performance_score: 4.3,
+        status: "Active"
+    },
+    {
+        employee_id: 205,
+        name: "Rohan Das",
+        department: "Sales",
+        salary: 88000,
+        hire_date: new Date("2024-08-01"),
+        performance_score: 3.8,
+        status: "On Leave"
+    },
+    {
+        employee_id: 206,
+        name: "Divya Menon",
+        department: "Finance",
+        salary: 115000,
+        hire_date: new Date("2023-05-12"),
+        performance_score: 4.6,
+        status: "Active"
+    }
+])
+
+
+--------------
+db.employees.find()
+---
+q1
+db.employees.find({
+    salary: {
+        $gt: 90000,
+        $lte: 120000
+    }
+})
+---
+q2
+db.employees.find({
+    department: {
+        $in: ["HR", "Sales"]
+    }
+})
+--
+q3
+db.employees.find({
+    status: {
+        $ne: "On Leave"
+    }
+})
+---
+q4
+db.employees.find({
+    department: "Engineering",
+    performance_score: {
+        $gte: 4.5
+    }
+})
+---
+q5
+db.employees.find({
+    $or: [
+        { department: "HR" },
+        { salary: { $gt: 100000 } }
+    ]
+})
+---
+q6
+db.employees.find({
+    status: "Active",
+    department: {
+        $in: ["Engineering", "Sales"]
+    },
+    hire_date: {
+        $lt: new Date("2024-01-01")
+    }
+})
+---
+db.employees.find().pretty()
+db.employees.countDocuments()
